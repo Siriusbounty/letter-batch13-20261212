@@ -14,6 +14,8 @@ LINE = (
 
 
 def main() -> None:
+    assert len(LINE) <= 700, "letter exceeds the 700-character cap"
+    assert "\n" not in LINE, "entry must be exactly one line"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
